@@ -50,6 +50,7 @@ export const FIXTURE_FOLDER_TYPES: Readonly<Record<string, readonly string[]>> =
   ishikawa: ['ishikawa'],
   journey: ['journey'],
   json: ['json'],
+  bpmn: ['bpmn'],
   kanban: ['kanban'],
   katex: ['flowchart-v2'],
   mindmap: ['mindmap'],

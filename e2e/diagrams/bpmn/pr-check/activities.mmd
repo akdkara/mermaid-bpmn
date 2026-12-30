@@ -1,0 +1,29 @@
+bpmn LR
+  start s "Trip asked for"
+  transaction booking "Book the trip"
+    start bs
+    and split
+    service task flight "Book flight"
+      boundary compensation undoFlight
+    service task cancelFlight "Cancel flight" compensation
+    service task hotel "Book hotel"
+      boundary compensation undoHotel
+    service task cancelHotel "Cancel hotel" compensation
+    and join
+    end be
+    bs --> split
+    split --> flight --> join
+    split --> hotel --> join
+    join --> be
+    undoFlight ..> cancelFlight
+    undoHotel ..> cancelHotel
+    boundary cancel failed "Booking failed"
+    boundary error broken "Payment error"
+  call pay "Charge card"
+  subprocess notify "Tell the travellers" multi-instance
+  end done "Trip booked"
+  end none lost "Not booked"
+  end error stopped "Failed"
+  s --> booking --> pay --> notify --> done
+  failed --> lost
+  broken --> stopped

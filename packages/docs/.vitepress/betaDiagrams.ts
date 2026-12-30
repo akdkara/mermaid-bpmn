@@ -3,4 +3,4 @@
  * Shown with a Beta badge in the sidebar; `betaDiagrams.spec.ts` checks this list against each
  * page's beta notice.
  */
-export const betaSyntaxPages = new Set(['json']);
+export const betaSyntaxPages = new Set(['bpmn', 'json']);

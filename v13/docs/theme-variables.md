@@ -15,10 +15,10 @@ diagram types that are not ported yet are accepted and ignored (R-CONF-5).
 | `primaryColor` | `--mermaid-primaryColor` | base | color | | | all | core, quadrant, gitgraph, gantt, venn |
 | `secondaryColor` | `--mermaid-secondaryColor` | base | color | | | all | core |
 | `tertiaryColor` | `--mermaid-tertiaryColor` | base | color | | | all | core, gantt, railroad, sequence |
-| `background` | `--mermaid-background` | base | color | | | all | core, packet, kanban, venn, c4, flowchart, json, zenuml |
+| `background` | `--mermaid-background` | base | color | | | all | core, packet, kanban, venn, bpmn, c4, flowchart, json, zenuml |
 | `primaryTextColor` | `--mermaid-primaryTextColor` | base | color | | | all | core, class, packet, json, railroad, state, usecase |
-| `lineColor` | `--mermaid-lineColor` | base | color | | | all | flowchart, class, state, er, gitgraph, radar, agentflow, architecture, block, c4, ishikawa, json, mindmap, railroad, timeline, treeview, usecase, zenuml |
-| `fontFamily` | `--mermaid-fontFamily` | base | font | | | all | core, flowchart, sequence, class, state, er, journey, timeline, quadrant, mindmap, gitgraph, gantt, kanban, radar, pie, packet, cynefin, info, sankey, treemap, wardley, xychart, venn, agentflow, architecture, block, c4, eventmodeling, ishikawa, json, railroad, requirement, treeview, usecase, zenuml |
+| `lineColor` | `--mermaid-lineColor` | base | color | | | all | flowchart, class, state, er, gitgraph, radar, agentflow, architecture, block, bpmn, c4, ishikawa, json, mindmap, railroad, timeline, treeview, usecase, zenuml |
+| `fontFamily` | `--mermaid-fontFamily` | base | font | | | all | core, flowchart, sequence, class, state, er, journey, timeline, quadrant, mindmap, gitgraph, gantt, kanban, radar, pie, packet, cynefin, info, sankey, treemap, wardley, xychart, venn, agentflow, architecture, block, bpmn, c4, eventmodeling, ishikawa, json, railroad, requirement, treeview, usecase, zenuml |
 | `fontSize` | `--mermaid-fontSize` | base | length | | | all | core, flowchart, sequence, class, state, er, journey, timeline, quadrant, mindmap, gitgraph, gantt, kanban, radar, agentflow, architecture, block, eventmodeling, ishikawa, json, railroad, requirement, usecase, zenuml |
 | `primaryBorderColor` | `--mermaid-primaryBorderColor` | derived | color | `mix(primaryColor, black, 15%)` | `mix(primaryColor, white, 20%)` | default, dark, redux-color, redux, redux-dark, redux-dark-color, classic, classic-dark, forest, neutral, neo, neo-dark | core, quadrant, gantt, json, railroad, xychart |
 | `secondaryBorderColor` | `--mermaid-secondaryBorderColor` | derived | color | `mix(secondaryColor, black, 15%)` | `mix(secondaryColor, white, 20%)` | dark, redux-dark, redux-dark-color, classic, classic-dark, forest, neutral, neo | core, agentflow, railroad |
@@ -26,8 +26,8 @@ diagram types that are not ported yet are accepted and ignored (R-CONF-5).
 | `secondaryTextColor` | `--mermaid-secondaryTextColor` | derived | color | `contrast(secondaryColor, primaryTextColor, background)` | `contrast(secondaryColor, primaryTextColor, background)` | dark, redux-dark, redux-dark-color, classic, forest, neutral, neo-dark | core, railroad |
 | `tertiaryTextColor` | `--mermaid-tertiaryTextColor` | derived | color | `contrast(tertiaryColor, primaryTextColor, background)` | `contrast(tertiaryColor, primaryTextColor, background)` | dark, redux-dark, redux-dark-color, classic, classic-dark, forest, neutral, neo, neo-dark | core, venn |
 | `textColor` | `--mermaid-textColor` | derived | color | `primaryTextColor` | `primaryTextColor` | dark, redux-dark, redux-dark-color, classic, classic-dark, forest, neutral, neo-dark | core, flowchart, sequence, class, state, er, journey, timeline, quadrant, gitgraph, gantt, kanban, cynefin, info, radar, sankey, venn, agentflow, architecture, c4, eventmodeling, ishikawa, mindmap, pie, requirement, treeview, usecase |
-| `mainBkg` | `--mermaid-mainBkg` | derived | color | `primaryColor` | `primaryColor` | default, dark, redux-color, redux, redux-dark, redux-dark-color, classic, classic-dark, forest, neutral, neo, neo-dark | flowchart, sequence, class, state, er, timeline, mindmap, gitgraph, sankey, wardley, agentflow, block, eventmodeling, gantt, ishikawa, json, railroad, requirement, usecase |
-| `nodeBorder` | `--mermaid-nodeBorder` | derived | color | `primaryBorderColor` | `primaryBorderColor` | dark, redux-dark, redux-dark-color, classic, classic-dark, forest, neutral, neo | flowchart, sequence, class, state, er, timeline, mindmap, gitgraph, kanban, agentflow, block, c4, eventmodeling, requirement, treeview, usecase |
+| `mainBkg` | `--mermaid-mainBkg` | derived | color | `primaryColor` | `primaryColor` | default, dark, redux-color, redux, redux-dark, redux-dark-color, classic, classic-dark, forest, neutral, neo, neo-dark | flowchart, sequence, class, state, er, timeline, mindmap, gitgraph, sankey, wardley, agentflow, block, bpmn, eventmodeling, gantt, ishikawa, json, railroad, requirement, usecase |
+| `nodeBorder` | `--mermaid-nodeBorder` | derived | color | `primaryBorderColor` | `primaryBorderColor` | dark, redux-dark, redux-dark-color, classic, classic-dark, forest, neutral, neo | flowchart, sequence, class, state, er, timeline, mindmap, gitgraph, kanban, agentflow, block, bpmn, c4, eventmodeling, requirement, treeview, usecase |
 | `nodeTextColor` | `--mermaid-nodeTextColor` | derived | color | `contrast(mainBkg, textColor, background)` | `contrast(mainBkg, textColor, background)` | dark, redux-dark, redux-dark-color, neo-dark | core, flowchart, state, er, agentflow, block, requirement |
 | `clusterBkg` | `--mermaid-clusterBkg` | derived | color | `tertiaryColor` | `tertiaryColor` | default, dark, redux-color, redux, redux-dark, redux-dark-color, classic, classic-dark, forest, neutral | flowchart, class, er, block, json, railroad, usecase, zenuml |
 | `clusterBorder` | `--mermaid-clusterBorder` | derived | color | `tertiaryBorderColor` | `tertiaryBorderColor` | default, dark, redux-color, redux, redux-dark, redux-dark-color, classic, classic-dark, forest, neutral | flowchart, class, er, block, usecase, zenuml |
@@ -49,14 +49,14 @@ diagram types that are not ported yet are accepted and ignored (R-CONF-5).
 | `spacing1` | `--mermaid-spacing1` | token | length | | | all | core |
 | `spacing2` | `--mermaid-spacing2` | token | length | | | all | core |
 | `spacing3` | `--mermaid-spacing3` | token | length | | | all | core |
-| `arrowheadGap` | `--mermaid-arrowheadGap` | token | length | | | all | flowchart, state, agentflow, block |
-| `arrowheadLength` | `--mermaid-arrowheadLength` | token | length | | | all | flowchart, state, agentflow, block |
-| `arrowheadWidth` | `--mermaid-arrowheadWidth` | token | length | | | all | flowchart, state, agentflow, block |
-| `circleArrowheadSize` | `--mermaid-circleArrowheadSize` | token | length | | | all | flowchart, agentflow, block, state |
-| `circleArrowheadGap` | `--mermaid-circleArrowheadGap` | token | length | | | all | flowchart, agentflow, block, state |
-| `crossArrowheadSize` | `--mermaid-crossArrowheadSize` | token | length | | | all | flowchart, agentflow, block, state |
-| `crossArrowheadGap` | `--mermaid-crossArrowheadGap` | token | length | | | all | flowchart, agentflow, block, state |
-| `crossArrowheadStrokeWidth` | `--mermaid-crossArrowheadStrokeWidth` | token | length | | | all | flowchart, agentflow, block, state |
+| `arrowheadGap` | `--mermaid-arrowheadGap` | token | length | | | all | flowchart, state, agentflow, block, bpmn |
+| `arrowheadLength` | `--mermaid-arrowheadLength` | token | length | | | all | flowchart, state, agentflow, block, bpmn |
+| `arrowheadWidth` | `--mermaid-arrowheadWidth` | token | length | | | all | flowchart, state, agentflow, block, bpmn |
+| `circleArrowheadSize` | `--mermaid-circleArrowheadSize` | token | length | | | all | flowchart, agentflow, block, bpmn, state |
+| `circleArrowheadGap` | `--mermaid-circleArrowheadGap` | token | length | | | all | flowchart, agentflow, block, bpmn, state |
+| `crossArrowheadSize` | `--mermaid-crossArrowheadSize` | token | length | | | all | flowchart, agentflow, block, bpmn, state |
+| `crossArrowheadGap` | `--mermaid-crossArrowheadGap` | token | length | | | all | flowchart, agentflow, block, bpmn, state |
+| `crossArrowheadStrokeWidth` | `--mermaid-crossArrowheadStrokeWidth` | token | length | | | all | flowchart, agentflow, block, bpmn, state |
 | `nodePaddingX` | `--mermaid-nodePaddingX` | token | padding | | | all | flowchart, mindmap, agentflow, block |
 | `nodePaddingY` | `--mermaid-nodePaddingY` | token | padding | | | all | flowchart, mindmap, agentflow, block |
 | `stadiumPaddingX` | `--mermaid-stadiumPaddingX` | token | padding | | | all | flowchart, block |
@@ -166,6 +166,22 @@ flags and opacities, which are read literally.
 | `blockCompositeClusterPaint` | | flag | `false` | `false` | `false` | `false` | `false` | `false` | `true` | `true` | `true` | `true` | `true` | `false` | `false` |
 | `blockEdgeLabelBackground` | | color | `#ffffff` | `#13141f` | `#ffffff` | `#ffffff` | `#333333` | `#333333` | `#ffffff` | `#333333` | `#ffffff` | `#ffffff` | `#f4f4f4` | `#ffffff` | `#333333` |
 | `blockEdgeLabelColor` | | color | `#1f2240` | `#e8e9f7` | `#28253d` | `#28253d` | `#cccccc` | `#cccccc` | `#333333` | `#cccccc` | `#000000` | `#000000` | `#333333` | `#333333` | `#cccccc` |
+
+### bpmn
+
+| Variable | Nested | Kind | default | dark | redux-color | redux | redux-dark | redux-dark-color | classic | classic-dark | forest | neutral | base | neo | neo-dark |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `bpmnElementBkg` | | color | `#f0f1fe` | `#23254a` | `#ffffff` | `#ffffff` | `#111113` | `#111113` | `#ececff` | `#1f2020` | `#cde498` | `#eeeeee` | `#fff4dd` | `#ffffff` | `#2a2020` |
+| `bpmnElementBorder` | | color | `#6a6fdc` | `#8a8ff5` | `#28253d` | `#28253d` | `#ffffff` | `#ffffff` | `#9370db` | `#cccccc` | `#13540c` | `#999999` | `#d9cfbc` | `#000000` | `#cccccc` |
+| `bpmnTextColor` | | color | `#1f2240` | `#e8e9f7` | `#28253d` | `#28253d` | `#e0dfdf` | `#e0dfdf` | `#333333` | `#cccccc` | `#000000` | `#000000` | `#333333` | `#333333` | `#e0dfdf` |
+| `bpmnPoolBkg` | | color | `#ffffff` | `#13141f` | `#ffffff` | `#ffffff` | `#333333` | `#333333` | `#ffffff` | `#333333` | `#ffffff` | `#ffffff` | `#f4f4f4` | `#ffffff` | `#333333` |
+| `bpmnPoolBorder` | | color | `#1f2240` | `#e8e9f7` | `#000000` | `#000000` | `#cccccc` | `#cccccc` | `#333333` | `#d3d3d3` | `#000000` | `#666666` | `#0b0b0b` | `#000000` | `#cccccc` |
+| `bpmnPoolTitleBkg` | | color | `#f0f1fe` | `#23254a` | `#ffffff` | `#ffffff` | `#111113` | `#111113` | `#ececff` | `#1f2020` | `#cde498` | `#eeeeee` | `#fff4dd` | `#ffffff` | `#2a2020` |
+| `bpmnPoolTextColor` | | color | `#1f2240` | `#e8e9f7` | `#28253d` | `#28253d` | `#cccccc` | `#cccccc` | `#333333` | `#cccccc` | `#000000` | `#000000` | `#333333` | `#333333` | `#cccccc` |
+| `bpmnArtifactBkg` | | color | `#ffffff` | `#13141f` | `#ffffff` | `#ffffff` | `#333333` | `#333333` | `#ffffff` | `#333333` | `#ffffff` | `#ffffff` | `#f4f4f4` | `#ffffff` | `#333333` |
+| `bpmnArtifactBorder` | | color | `#1f2240` | `#e8e9f7` | `#000000` | `#000000` | `#cccccc` | `#cccccc` | `#333333` | `#d3d3d3` | `#000000` | `#666666` | `#0b0b0b` | `#000000` | `#cccccc` |
+| `bpmnFlowColor` | | color | `#1f2240` | `#e8e9f7` | `#000000` | `#000000` | `#cccccc` | `#cccccc` | `#333333` | `#d3d3d3` | `#000000` | `#666666` | `#0b0b0b` | `#000000` | `#cccccc` |
+| `bpmnFlowTextColor` | | color | `#1f2240` | `#e8e9f7` | `#28253d` | `#28253d` | `#cccccc` | `#cccccc` | `#333333` | `#cccccc` | `#000000` | `#000000` | `#333333` | `#333333` | `#cccccc` |
 
 ### c4
 

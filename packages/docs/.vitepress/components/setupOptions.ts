@@ -26,6 +26,7 @@ export const DIAGRAM_LABELS: Readonly<Record<string, string>> = {
   agentflow: 'Agentflow',
   architecture: 'Architecture',
   block: 'Block',
+  bpmn: 'BPMN',
   c4: 'C4',
   cynefin: 'Cynefin',
   eventmodeling: 'Event Modeling',

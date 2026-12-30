@@ -1,0 +1,52 @@
+---
+description: >-
+  Every BPMN label kind (pool, lane, event, task, note, sequence flow) written
+  five ways, one pool per way: plain markdown markers, a markdown string, a code
+  span, tags and a written backslash-n. Only the markdown string draws markdown.
+---
+bpmn LR
+  pool p0 "pool **bold** _ital_"
+    lane l0 "lane **bold** _ital_"
+      start s0 "event **bold** _ital_"
+      task t0 "task **bold** _ital_"
+      note n0 "note **bold** _ital_"
+      end e0 "End"
+  pool p1 "`pool **bold** _ital_`"
+    lane l1 "`lane **bold** _ital_`"
+      start s1 "`event **bold** _ital_`"
+      task t1 "`task **bold** _ital_`"
+      note n1 "`note **bold** _ital_`"
+      end e1 "End"
+  pool p2 "pool `code` b"
+    lane l2 "lane `code` b"
+      start s2 "event `code` b"
+      task t2 "task `code` b"
+      note n2 "note `code` b"
+      end e2 "End"
+  pool p3 "pool"
+    lane l3 "lane"
+      start s3 "event <b>bold</b> <i>ital</i><br>next H<sub>2</sub>O"
+      task t3 "task <b>bold</b> <i>ital</i><br>next H<sub>2</sub>O"
+      note n3 "note <b>bold</b> <i>ital</i><br>next H<sub>2</sub>O"
+      end e3 "End"
+  pool p4 "pool"
+    lane l4 "lane"
+      start s4 "event one\ntwo"
+      task t4 "task one\ntwo"
+      note n4 "note one\ntwo"
+      end e4 "End"
+  s0 -- "flow **bold** _ital_" --> t0
+  t0 --> e0
+  n0 ... t0
+  s1 -- "`flow **bold** _ital_`" --> t1
+  t1 --> e1
+  n1 ... t1
+  s2 -- "flow `code` b" --> t2
+  t2 --> e2
+  n2 ... t2
+  s3 -- "flow <b>bold</b> <i>ital</i><br>next H<sub>2</sub>O" --> t3
+  t3 --> e3
+  n3 ... t3
+  s4 -- "flow one\ntwo" --> t4
+  t4 --> e4
+  n4 ... t4

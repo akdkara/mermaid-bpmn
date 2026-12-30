@@ -1,0 +1,21 @@
+bpmn LR
+  lane types "Task types"
+    task t0 "Abstract"
+    user task t1 "User"
+    service task t2 "Service"
+    send task t3 "Send"
+    receive task t4 "Receive"
+    manual task t5 "Manual"
+    script task t6 "Script"
+    rule task t7 "Business rule"
+    t0 --> t1 --> t2 --> t3 --> t4 --> t5 --> t6 --> t7
+  lane marks "Markers"
+    task m1 "Loop" loop
+    task m2 "Parallel instances" multi-instance
+    task m3 "Sequential instances" multi-instance-sequential
+    subprocess m4 "Ad-hoc" ad-hoc
+    subprocess m5 "Loop sub-process" loop
+    transaction m6 "Transaction"
+    call m7 "Call activity"
+    user call m8 "Global user task"
+    m1 --> m2 --> m3 --> m4 --> m5 --> m6 --> m7 --> m8

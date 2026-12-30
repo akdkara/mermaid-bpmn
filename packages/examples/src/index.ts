@@ -32,6 +32,7 @@ import railroadDiagram from './examples/railroad.ts';
 import railroadEbnfDiagram from './examples/railroad-ebnf.ts';
 import railroadAbnfDiagram from './examples/railroad-abnf.ts';
 import railroadPegDiagram from './examples/railroad-peg.ts';
+import bpmnDiagram from './examples/bpmn.ts';
 import jsonDiagram from './examples/json.ts';
 import yamlDiagram from './examples/yaml.ts';
 
@@ -70,5 +71,6 @@ export const diagramData: DiagramMetadata[] = [
   railroadAbnfDiagram,
   railroadPegDiagram,
   jsonDiagram,
+  bpmnDiagram,
   yamlDiagram,
 ];

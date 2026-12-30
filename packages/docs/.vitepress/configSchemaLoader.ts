@@ -120,6 +120,7 @@ const SCOPE_LABELS: Record<string, string> = {
   sankey: 'Sankey',
   packet: 'Packet',
   block: 'Block',
+  bpmn: 'BPMN',
   kanban: 'Kanban',
   radar: 'Radar',
   treemap: 'Treemap',

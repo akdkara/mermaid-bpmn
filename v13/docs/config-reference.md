@@ -1050,6 +1050,15 @@ Keys not listed here produce an "unknown key" warning and are dropped from diagr
 | `json.collapseDepth` | integer |  | honoured (13.0.0) | `0` draws only the document's box, `1` also its children's, and so on. A fold statement folds a box above the depth as well. | Folds every box deeper than this depth, as `path@{ view: collapsed }` folds one; the document's box is depth 0. A folded box and everything under it are not drawn, and its row shows the collapsed marker. Unset, nothing is folded by depth. |
 | `json.useMaxWidth` | boolean | `true` | honoured (13.0.0) | `false` gives the root its drawn width and height; any other value keeps `width="100%"` and a `max-width`. | When this flag is set to `true`, the height and width is set to 100% and is then scaled with the available space. If set to `false`, the absolute space required is used. |
 
+## `bpmn`
+
+| Key | Type | Default | Status | Notes | Description |
+| --- | --- | --- | --- | --- | --- |
+| `bpmn` | object |  | honoured (13.1.0) |  | The object containing configurations specific for BPMN diagrams |
+| `bpmn.markdownAlwaysOn` | boolean |  | honoured (13.1.0) | Set here, it wins over the top-level `markdownAlwaysOn` for BPMN diagrams. | Reads every label of the diagram as markdown, as a markdown string (`"`…`"`) is read, whether it is written as one or not: `**bold**`, `_italic_`, code spans and lists are drawn as markdown. Tags and a written `\n` are read as without it. Set in a diagram section (`flowchart.markdownAlwaysOn`), it wins over the top-level key for that diagram type within a config layer. Names and literal text that are no labels are not changed. |
+| `bpmn.theme` | "default" \\| "base" \\| "dark" \\| "forest" \\| "neutral" \\| "neo" \\| "neo-dark" \\| "redux" \\| "redux-dark" \\| "redux-color" \\| "redux-dark-color" \\| "null" |  | honoured (13.1.0) | Set here, it wins over the top-level `theme` for BPMN diagrams (a diagram section beats the top level within a config layer). | Theme, the CSS style sheet. You may also use `themeCSS` to override this value. |
+| `bpmn.useMaxWidth` | boolean | `true` | honoured (13.1.0) |  | When this flag is set to `true`, the height and width is set to 100% and is then scaled with the available space. If set to `false`, the absolute space required is used. |
+
 ## `zenuml`
 
 | Key | Type | Default | Status | Notes | Description |

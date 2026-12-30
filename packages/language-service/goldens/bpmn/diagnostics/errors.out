@@ -1,0 +1,4 @@
+2:9-2:18 "terminate" error BPMN_TRIGGER: A `start` event cannot have the trigger `terminate`; it goes on `end`.
+5:3-5:10 "e --> t" error BPMN_CONNECTION: A path stops at its end event: no sequence flow leaves one.
+6:3-6:10 "t --> x" error BPMN_UNKNOWN_ID: There is no element `x`.
+7:8-7:13 "\"open" error UNCLOSED_LABEL: This label has no closing `"`.

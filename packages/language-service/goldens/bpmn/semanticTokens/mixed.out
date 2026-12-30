@@ -1,0 +1,20 @@
+1:1-1:10 "bpmn-beta" keyword
+1:11-1:13 "LR" keyword
+2:3-2:15 "%% a comment" comment
+3:3-3:15 "title Orders" keyword
+4:3-4:7 "user" keyword
+4:8-4:12 "task" keyword
+4:13-4:14 "a" variable [declaration, definition]
+4:15-4:18 "\"A\"" string
+4:19-4:23 "loop" keyword
+5:3-5:7 "data" keyword
+5:8-5:9 "d" variable [declaration, definition]
+5:10-5:13 "\"D\"" string
+5:14-5:19 "[new]" string
+6:3-6:4 "a" variable
+6:5-6:15 "-- yes -->" operator
+6:16-6:17 "b" variable [definition]
+6:18-6:25 "default" keyword
+7:3-7:4 "a" variable
+7:5-7:8 "..>" operator
+7:9-7:10 "d" variable

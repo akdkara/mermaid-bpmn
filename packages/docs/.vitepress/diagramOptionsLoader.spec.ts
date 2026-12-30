@@ -7,8 +7,8 @@ describe('loadDiagramOptions', () => {
     expect(options.length).toBeGreaterThanOrEqual(34);
 
     const byId = new Map(options.map((d) => [d.id, d]));
-    // Every diagram type renders as text since D931.
-    expect(options.filter((d) => !d.supportsAscii)).toEqual([]);
+    // Every diagram type that D931 names renders as text; BPMN (#9252) came after it.
+    expect(options.filter((d) => !d.supportsAscii).map((d) => d.id)).toEqual(['bpmn']);
     expect(byId.get('flowchart')).toEqual({
       id: 'flowchart',
       pkg: '@mermaid-js/diagram-flowchart',

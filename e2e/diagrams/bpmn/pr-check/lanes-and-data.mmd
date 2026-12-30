@@ -1,0 +1,26 @@
+bpmn LR
+  pool bank "Bank"
+    lane front "Front office"
+      lane clerk "Clerk"
+        start s "Request"
+        user task open "Open file"
+      lane advisor "Advisor"
+        user task advise "Advise client"
+        xor ok "Agreed?"
+    lane back "Back office"
+      service task score "Score client"
+      end done "Granted"
+      end no "Refused"
+      data-input req "Application"
+      data-output res "Decision" [final]
+      data-collection docs "Papers"
+      data-store crm "Client records"
+  group risk "Risk check" over advise, score
+  s --> open --> score --> advise --> ok
+  ok -- yes --> done
+  ok -- no --> no
+  ok -- "more papers" --> open
+  open ... docs
+  req ..> open
+  score <..> crm
+  score ..> res

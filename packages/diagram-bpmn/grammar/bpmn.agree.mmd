@@ -1,0 +1,30 @@
+bpmn-beta LR
+  title Order handling
+  accTitle: Order handling
+  accDescr {
+    From an order
+    to its delivery
+  }
+  %% two participants
+  pool customer "Customer"
+  pool shop "Shop"
+    lane sales "Sales"
+      start message placed "Order placed"
+      user task check "Check order" loop
+        boundary timer late "2 days" non-interrupting
+      xor ok "In stock?"
+      data invoice "Invoice" [draft]
+    lane warehouse "Warehouse"
+      task ship "Ship"
+      task chase "Remind"
+      end message sent "Shipped"
+      end none no "Rejected"
+      end chased "Chased"
+  customer -. order .-> placed
+  placed --> check --> ok
+  ok -- yes --> ship
+  ok -- no --> no default
+  late --> chase --> chased
+  ship --> sent
+  sent -.-> customer
+  check ..> invoice

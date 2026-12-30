@@ -1387,6 +1387,13 @@ export const configSchema: ConfigSchema = {
         "since": "13.0.0"
       }
     },
+    "bpmn": {
+      "$ref": "#/$defs/BpmnDiagramConfig",
+      "x-mermaid": {
+        "status": "honoured",
+        "since": "13.1.0"
+      }
+    },
     "zenuml": {
       "$ref": "#/$defs/ZenumlDiagramConfig",
       "x-mermaid": {
@@ -3779,6 +3786,37 @@ export const configSchema: ConfigSchema = {
             "status": "honoured",
             "since": "13.0.0",
             "reason": "The ticket replaces only the first `#TICKET#`, taken literally (`$&` stays `$&`), and the URL passes the link check (`securityLevel`, `linkSchemes`); a refused URL draws the ticket as plain text with a `URL_REFUSED` warning (D377). v12 linked any URL, opening it in a new tab."
+          }
+        }
+      }
+    },
+    "BpmnDiagramConfig": {
+      "title": "BPMN Diagram Config",
+      "description": "The object containing configurations specific for BPMN diagrams",
+      "type": "object",
+      "unevaluatedProperties": false,
+      "properties": {
+        "markdownAlwaysOn": {
+          "$ref": "#/$defs/BaseDiagramConfig/properties/markdownAlwaysOn",
+          "x-mermaid": {
+            "status": "honoured",
+            "since": "13.1.0",
+            "reason": "Set here, it wins over the top-level `markdownAlwaysOn` for BPMN diagrams."
+          }
+        },
+        "theme": {
+          "$ref": "#/$defs/BaseDiagramConfig/properties/theme",
+          "x-mermaid": {
+            "status": "honoured",
+            "since": "13.1.0",
+            "reason": "Set here, it wins over the top-level `theme` for BPMN diagrams (a diagram section beats the top level within a config layer)."
+          }
+        },
+        "useMaxWidth": {
+          "$ref": "#/$defs/BaseDiagramConfig/properties/useMaxWidth",
+          "x-mermaid": {
+            "status": "honoured",
+            "since": "13.1.0"
           }
         }
       }

@@ -113,6 +113,7 @@ const extras: Record<string, string> = {
   xychart: 'bar line graph',
   ishikawa: 'fishbone cause effect',
   json: 'yaml',
+  bpmn: 'business process model notation workflow pool lane',
   treeView: 'tree view hierarchy',
   class: 'uml',
   state: 'uml',

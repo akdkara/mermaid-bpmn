@@ -1,0 +1,35 @@
+---
+title: Order handling
+---
+bpmn LR
+  pool customer "Customer"
+  pool shop "Shop"
+    lane sales "Sales"
+      start message placed "Order placed"
+      user task check "Check order" loop
+        boundary timer late "2 days" non-interrupting
+      xor stock "In stock?"
+      send task remind "Remind clerk"
+      end chased "Reminded"
+      end message refused "Refused"
+      data order "Order" [checked]
+    lane warehouse "Warehouse"
+      service task reserve "Reserve goods"
+      manual task pack "Pack parcel"
+      end message shipped "Shipped"
+      note law "Pack by hand:\nfragile goods"
+  pool carrier "Carrier"
+    start message booked "Booked"
+    task drive "Deliver parcel"
+    end delivered "Delivered"
+  customer -. order .-> placed
+  placed --> check --> stock
+  stock -- yes --> reserve
+  stock -- no --> refused default
+  reserve --> pack --> shipped
+  late --> remind --> chased
+  refused -.-> customer
+  pack -. booking .-> booked
+  booked --> drive --> delivered
+  check ..> order
+  law ... pack

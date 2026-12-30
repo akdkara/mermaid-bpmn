@@ -1,0 +1,5 @@
+@ 3:5  ta|sk a "A"
+  prepare: refused: There is no id or class name here to rename.
+@ 3:8  task |a "A"
+  prepare: 3:8-3:9 "a"; rename to "task":
+  refused: `task` is a BPMN keyword.

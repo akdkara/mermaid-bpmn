@@ -17,7 +17,7 @@ const { svg } = await mermaid.render('id', 'flowchart LR\n  A --> B');
 const { text } = await mermaid.render('id', 'flowchart LR\n  A --> B', { format: 'ascii' });
 ```
 
-All 34 first-party diagram types are included. Bundlers split each type into its own chunk, so a page downloads only the types it renders.
+All 35 first-party diagram types are included. Bundlers split each type into its own chunk, so a page downloads only the types it renders.
 
 The bundle size budget is tracked in [`size-budget.json`](https://github.com/mermaid-js/mermaid/blob/develop/packages/mermaid/size-budget.json), with separate gzipped limits for core (everything loaded before any diagram chunk) and core plus flowchart.
 

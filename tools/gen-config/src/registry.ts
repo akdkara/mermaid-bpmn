@@ -80,6 +80,8 @@ export const V12_DETECTORS: readonly (readonly [string, string, string])[] = [
   // zenuml: an external package in v12 (`@mermaid-js/mermaid-zenuml`), now a first-party v13
   // diagram package (`@mermaid-js/diagram-zenuml`).
   ['zenuml', '^\\s*zenuml(?![\\w-])', ''],
+  // bpmn (spec #9252): a type v12 lacks, so it comes last.
+  ['bpmn', '^\\s*bpmn(?:-beta)?(?![\\w-])', ''],
 ];
 
 /** The `mermaid` key of a diagram package's package.json (DESIGN §12.1). */

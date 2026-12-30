@@ -1,0 +1,29 @@
+@ 1:6  bpmn-|beta
+  1:1-1:10 "bpmn-beta"
+  | **`bpmn-beta`**
+  |
+  | `bpmn`: starts a BPMN diagram. `bpmn-beta` means the same.
+@ 2:11  start ti|mer s
+  2:9-2:14 "timer"
+  | **`timer`**
+  |
+  | What an event waits for or sends: `message`, `timer`, `error`, `escalation`, `cancel`, `compensation`, `conditional`, `link`, `signal`, `terminate`, `multiple`, `parallel-multiple` or `none`.
+@ 3:5  us|er task t "Label"
+  3:3-3:7 "user"
+  | **`user`**
+  |
+  | Who or what does a task: `user`, `service`, `receive`, `send`, `manual`, `script` or `rule`.
+@ 3:18  user task t "La|bel"
+  none
+@ 4:4  x|or g
+  4:3-4:6 "xor"
+  | **`xor`**
+  |
+  | `xor` (one path), `and` (every path), `or` (one or more), `complex`, or `event-gateway` (the first event wins).
+@ 5:5  ti|tle Version
+  5:3-5:8 "title"
+  | **`title`**
+  |
+  | `title Order handling`: the title over the drawing.
+@ 5:12  title Ver|sion
+  none

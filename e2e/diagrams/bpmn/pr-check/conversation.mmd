@@ -1,0 +1,13 @@
+bpmn LR
+  pool buyer "Buyer"
+  pool seller "Seller"
+  pool haulier "Hauliers" multi-instance
+  conversation order "Order"
+  sub-conversation returns "Returns"
+  call conversation delivery "Delivery"
+  buyer === order
+  order === seller
+  buyer === returns
+  returns === seller
+  seller === delivery
+  delivery === haulier

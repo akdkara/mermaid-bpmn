@@ -1,6 +1,6 @@
 ---
 title: Packages & Bundles
-description: 'Mermaid v13 distribution tiers (@mermaid-js/mermaid-base, mermaid, @mermaid-js/mermaid-max), CDN entry points, FirstPartyDiagramId mappings, and all 34 diagram packages.'
+description: 'Mermaid v13 distribution tiers (@mermaid-js/mermaid-base, mermaid, @mermaid-js/mermaid-max), CDN entry points, FirstPartyDiagramId mappings, and all 35 diagram packages.'
 outline: 'deep'
 ---
 
@@ -10,11 +10,11 @@ Mermaid v13 ships three distribution tiers with the same public API — pick the
 
 | Package | Diagrams Included | Plugins & Layouts Pre-Registered | Best For |
 | :--- | :--- | :--- | :--- |
-| **`mermaid`** *(default)* | All 34 first-party diagrams (lazy-loaded chunks) | Built-in layouts (`layered`, `tree`, `compass`, `swimlane`) only | Most web apps & docs sites — no third-party runtime dependencies |
-| **`@mermaid-js/mermaid-max`** | All 34 first-party diagrams (lazy-loaded chunks) | All browser-compatible plugins (`math`, `htmlLabels`, `handDrawn`, `icons`, `interactions`) & layouts (`elk`, `grid`, `tidy-tree`) | Batteries-included apps & drop-in v12 feature parity |
+| **`mermaid`** *(default)* | All 35 first-party diagrams (lazy-loaded chunks) | Built-in layouts (`layered`, `tree`, `compass`, `swimlane`) only | Most web apps & docs sites — no third-party runtime dependencies |
+| **`@mermaid-js/mermaid-max`** | All 35 first-party diagrams (lazy-loaded chunks) | All browser-compatible plugins (`math`, `htmlLabels`, `handDrawn`, `icons`, `interactions`) & layouts (`elk`, `grid`, `tidy-tree`) | Batteries-included apps & drop-in v12 feature parity |
 | **`@mermaid-js/mermaid-base`** | None (install only the `@mermaid-js/diagram-*` packages you need) | Built-in layouts only | Minimal `node_modules`, serverless/edge, CLI, or container builds |
 
-- **Not in any tier:** `@mermaid-js/plugin-autoload` (Node only) and the editor tooling packages (`@mermaid-js/language-*`) are installed separately. ZenUML is built in: `@mermaid-js/diagram-zenuml` is one of the 34 diagram packages.
+- **Not in any tier:** `@mermaid-js/plugin-autoload` (Node only) and the editor tooling packages (`@mermaid-js/language-*`) are installed separately. ZenUML is built in: `@mermaid-js/diagram-zenuml` is one of the 35 diagram packages.
 - **Plugins activate on registration, not install:** Installing a `@mermaid-js/plugin-*` or `@mermaid-js/layout-*` package does nothing until you pass it to `mermaid.registerPlugins([...])` (or use `@mermaid-js/plugin-autoload` in Node).
 - **Source maps:** Published packages omit source maps to keep install and CDN payloads small.
 
@@ -27,7 +27,7 @@ Use the **[Interactive Builder](./usage.md#install)** to generate your install c
 | File in `dist/` | Format | Notes |
 | :--- | :--- | :--- |
 | `mermaid.esm.min.mjs` / `mermaid.esm.mjs` | ES module, lazy | **Recommended.** Loads each diagram type on demand from `dist/chunks/`. Minified and readable variants. |
-| `mermaid.min.js` / `mermaid.js` | Classic script (IIFE), single file | Sets `globalThis.mermaid`, bundles all 34 diagram types and loads nothing later, like v12. Holds no optional plugins. |
+| `mermaid.min.js` / `mermaid.js` | Classic script (IIFE), single file | Sets `globalThis.mermaid`, bundles all 35 diagram types and loads nothing later, like v12. Holds no optional plugins. |
 | `mermaid.core.mjs` | ES module | Re-export of the npm entry, kept for bundler setups that import the v12 file name. |
 
 The four CDN builds (`mermaid.esm*.mjs` and `mermaid*.js`) render `.mermaid` elements on page load (`startOnLoad` is on); `mermaid.core.mjs` keeps the npm default (`startOnLoad` is off). `@mermaid-js/mermaid-max` publishes the lazy ES module build only: `dist/mermaid-max.esm.min.mjs` and `dist/mermaid-max.esm.mjs`.
@@ -72,7 +72,7 @@ The HTML labels plugin is pre-registered, but only the integrator can turn it on
 
 *(For icons, still supply your Iconify JSON collections via `mermaid.registerIconPacks([...])`.)*
 
-## Built-In Diagram Packages (34)
+## Built-In Diagram Packages (35)
 
 | Package | `FirstPartyDiagramId` | Named Export | Header Keywords | `ascii` | `./language` |
 | :--- | :--- | :--- | :--- | :---: | :---: |
@@ -108,5 +108,6 @@ The HTML labels plugin is pre-registered, but only the integrator can turn it on
 | `@mermaid-js/diagram-usecase` | `usecase` | `usecase` | `usecase`, `usecase-beta` | Yes | Yes |
 | `@mermaid-js/diagram-railroad` | `railroad` | `railroad` | `railroad`, `railroad-beta`, `railroad-ebnf`, `railroad-ebnf-beta`, `railroad-abnf`, `railroad-abnf-beta`, `railroad-peg`, `railroad-peg-beta` | Yes | Yes |
 | `@mermaid-js/diagram-agentflow` | `agentflow` | `agentflow` | `agentflow`, `agentflow-beta` | Yes | Yes |
+| `@mermaid-js/diagram-bpmn` | `bpmn` | `bpmn` | `bpmn`, `bpmn-beta` | — | Yes |
 | `@mermaid-js/diagram-json` | `json` | `json` | `json`, `json-beta`, `yaml`, `yaml-beta` | Yes | Yes |
 | `@mermaid-js/diagram-info` | `info` | `info` | `info` | Yes | Yes |

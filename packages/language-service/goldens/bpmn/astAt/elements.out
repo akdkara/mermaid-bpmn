@@ -1,0 +1,6 @@
+@ 3:12  user ta|sk check "Check"
+  n:check 3:5-3:28 "user task check \"Check\""
+@ 5:10  check -|-> e
+  e:check>e 5:3-5:14 "check --> e"
+@ 6:3  |
+  none

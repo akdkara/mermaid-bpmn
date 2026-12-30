@@ -160,6 +160,7 @@
 {"id":"detection/11e898060a06682a","hash":"sha256:11e898060a06682a","parse":{"accepted":false,"error":"No diagram type detected matching given configuration for text: flowch:art\n  x\n"},"grammar":null,"detect":null}
 {"id":"detection/121232dfc4ae5289","hash":"sha256:121232dfc4ae5289","parse":{"accepted":true,"diagramType":"flowchart-elk"},"grammar":null,"detect":null}
 {"id":"detection/137234aabddd2bd3","hash":"sha256:137234aabddd2bd3","parse":{"accepted":false,"error":"Lexical error on line 1. Unrecognized text.\nflowchart- %% celk  x\n---------^"},"grammar":null,"detect":"flowchart-v2"}
+{"id":"detection/15507bbea64d1a16","hash":"sha256:15507bbea64d1a16","parse":{"accepted":false,"error":"No diagram type detected matching given configuration for text: bpmn-beta\n  x\n"},"grammar":null,"detect":null}
 {"id":"detection/178425d1192e5d6b","hash":"sha256:178425d1192e5d6b","parse":{"accepted":false,"error":"No diagram type detected matching given configuration for text: x\n"},"grammar":null,"detect":null}
 {"id":"detection/1964ceaa0687460c","hash":"sha256:1964ceaa0687460c","parse":{"accepted":true,"diagramType":"swimlane"},"grammar":null,"detect":"swimlane"}
 {"id":"detection/1a6c5619232d3d97","hash":"sha256:1a6c5619232d3d97","parse":{"accepted":true,"diagramType":"swimlane"},"grammar":null,"detect":"swimlane"}

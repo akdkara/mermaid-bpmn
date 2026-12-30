@@ -292,6 +292,8 @@ describe('stable core chunking (D313, R-PERF-8)', () => {
     expect(diagramsLoading(stable, path)).toEqual(
       [
         'architecture',
+        // BPMN reads its quoted labels, `title`, `accTitle` and `accDescr` with it (#9252).
+        'bpmn',
         'cynefin',
         'eventmodeling',
         'gitgraph',

@@ -306,6 +306,7 @@ venn?: VennDiagramConfig
 cynefin?: CynefinDiagramConfig
 railroad?: RailroadDiagramConfig
 json?: JSONDiagramConfig
+bpmn?: BPMNDiagramConfig
 zenuml?: ZenUMLDiagramConfig
 wrap?: boolean
 fontSize?: number
@@ -3297,6 +3298,36 @@ maxValueWidth?: number
  * 
  */
 collapseDepth?: number
+/**
+ * When this flag is set to `true`, the height and width is set to 100%
+ * and is then scaled with the available space.
+ * If set to `false`, the absolute space required is used.
+ * 
+ */
+useMaxWidth?: boolean
+}
+/**
+ * The object containing configurations specific for BPMN diagrams
+ * 
+ * This interface was referenced by `MermaidConfig`'s JSON-Schema
+ * via the `definition` "BpmnDiagramConfig".
+ */
+export interface BPMNDiagramConfig {
+/**
+ * Reads every label of the diagram as markdown, as a markdown string (`"`…`"`) is read,
+ * whether it is written as one or not: `**bold**`, `_italic_`, code spans and lists are
+ * drawn as markdown. Tags and a written `\n` are read as without it. Set in a diagram
+ * section (`flowchart.markdownAlwaysOn`), it wins over the top-level key for that diagram
+ * type within a config layer. Names and literal text that are no labels are not changed.
+ * 
+ */
+markdownAlwaysOn?: boolean
+/**
+ * Theme, the CSS style sheet.
+ * You may also use `themeCSS` to override this value.
+ * 
+ */
+theme?: ("default" | "base" | "dark" | "forest" | "neutral" | "neo" | "neo-dark" | "redux" | "redux-dark" | "redux-color" | "redux-dark-color" | "null")
 /**
  * When this flag is set to `true`, the height and width is set to 100%
  * and is then scaled with the available space.

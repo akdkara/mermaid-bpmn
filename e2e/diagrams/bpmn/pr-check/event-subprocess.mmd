@@ -1,0 +1,24 @@
+bpmn LR
+  start s "Order"
+  subprocess fulfil "Fulfil order"
+    start fs
+    task pick "Pick"
+    task ship "Ship"
+    end fe
+    fs --> pick --> ship --> fe
+    event subprocess late "Customer asks"
+      start message ask "Question" non-interrupting
+      task answer "Answer"
+      end ae
+      ask --> answer --> ae
+    event subprocess lost "Goods lost"
+      start error gone "Lost"
+      task refund "Refund"
+      end re
+      gone --> refund --> re
+    boundary escalation up "Too slow" non-interrupting
+  task tell "Tell manager"
+  end te
+  end e "Fulfilled"
+  s --> fulfil --> e
+  up --> tell --> te

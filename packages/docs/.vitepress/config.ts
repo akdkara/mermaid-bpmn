@@ -242,6 +242,7 @@ function sidebarSyntax() {
             syntaxItem('Agentflow', 'agentflow'),
             syntaxItem('Architecture', 'architecture'),
             syntaxItem('Block Diagram', 'block'),
+            syntaxItem('BPMN Diagram', 'bpmn'),
             syntaxItem('C4 Diagram', 'c4'),
             syntaxItem('Cynefin', 'cynefin'),
             syntaxItem('Event Modeling', 'eventmodeling'),

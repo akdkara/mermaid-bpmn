@@ -1,0 +1,17 @@
+bpmn:keyword
+LR:keyword
+start:keyword
+s:variable
+"Order":string
+user:keyword
+task:keyword
+check:variable
+"Check order":string
+end:keyword
+e:variable
+"Done":string
+s:variable
+-->:operator
+check:variable
+-->:operator
+e:variable

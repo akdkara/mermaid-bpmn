@@ -1,0 +1,116 @@
+(** BPMN diagram syntax (spec #9252): the process, collaboration and conversation diagrams of
+BPMN 2.0.2, as text.
+
+One statement goes on each line. An element is its keywords, an id, a label in quotes and the
+words that mark it: `user task check "Check order" loop`. A flow joins two ids: `check --> ship`.
+Indentation says what is inside what: a lane in a pool, a step in a lane, a boundary event on a
+task, a process in a sub-process. *)
+
+@lexer
+
+(** `accDescr { … }`: the accessible description, over several lines. *)
+ACC_DESCR          /accDescr\s*\{[\s\S]*?\}/                                  :keyword ;
+(** `accDescr: …`: the accessible description, to the end of the line. *)
+ACC_DESCR          /accDescr[\t ]*:(?:[^\n\r]*?(?=%%)|[^\n\r]*)/          :keyword ;
+(** `accTitle: …`: the accessible title, to the end of the line. *)
+ACC_TITLE          /accTitle[\t ]*:(?:[^\n\r]*?(?=%%)|[^\n\r]*)/          :keyword ;
+(** `title …`: the title over the drawing. *)
+TITLE              /title(?=[\t \n\r]|$)(?:[^\n\r]*?(?=%%)|[^\n\r]*)/     :keyword ;
+(** `bpmn`: starts a BPMN diagram. `bpmn-beta` means the same. *)
+HEADER             /bpmn(?:-beta)?(?![\w-])/                              :keyword ;
+(** The way the flow runs: `LR`, `RL`, `TB` (or `TD`) or `BT`. *)
+DIRECTION          /(?:LR|RL|TB|TD|BT)(?![\w-])/                           :keyword ;
+(** `event subprocess`: a sub-process that its own start event starts. *)
+EVENT_WORD         /event(?![\w-])/                                        :keyword ;
+(** `data`, `data-input`, `data-output`, `data-collection`, `data-store`, or a `note`. *)
+ARTIFACT           /(?:data-input|data-output|data-collection|data-store|data|note)(?![\w-])/ :keyword ;
+(** `conversation` or `sub-conversation`: an exchange between pools. After `call`, one defined elsewhere. *)
+CONVERSATION       /(?:sub-conversation|conversation)(?![\w-])/            :keyword ;
+(** What marks an element or a flow: `loop`, `multi-instance`, `multi-instance-sequential`,
+`ad-hoc`, `non-interrupting`, `instantiate`, `parallel`, `default` or `reply`. *)
+MODIFIER           /(?:multi-instance-sequential|multi-instance|loop|ad-hoc|non-interrupting|instantiate|parallel(?!-multiple)|default|reply)(?![\w-])/ :keyword ;
+(** `over`: the members of a group that spans lanes or pools. *)
+OVER               /over(?![\w-])/                                         :keyword ;
+(** What an event waits for or sends: `message`, `timer`, `error`, `escalation`, `cancel`,
+`compensation`, `conditional`, `link`, `signal`, `terminate`, `multiple`, `parallel-multiple` or `none`. *)
+TRIGGER            /(?:none|message|timer|error|escalation|cancel|compensation|conditional|link|signal|terminate|multiple|parallel-multiple)(?![\w-])/ :keyword ;
+(** `pool`, a participant; `lane`, a role in one; `group`, a border with no effect on the flow. *)
+CONTAINER          /(?:pool|lane|group)(?![\w-])/                          :keyword ;
+(** Where an event is: `start`, `intermediate` (it waits), `throw`, `boundary` (on an activity) or `end`. *)
+POSITION           /(?:start|intermediate|throw|boundary|end)(?![\w-])/    :keyword ;
+(** `xor` (one path), `and` (all), `or` (some), `complex`, or `event-gateway` (the first event wins). *)
+GATEWAY            /(?:xor|and|or|complex|event-gateway)(?![\w-])/         :keyword ;
+(** `task`, `subprocess`, `transaction`, or `call` for one defined elsewhere. *)
+ACTIVITY           /(?:task|subprocess|transaction|call)(?![\w-])/         :keyword ;
+(** Who or what does a task: `user`, `service`, `receive`, `send`, `manual`, `script` or `rule`. *)
+TASK_TYPE          /(?:user|service|receive|send|manual|script|rule)(?![\w-])/ :keyword ;
+(** The name flows use for an element. A keyword cannot be one. *)
+ID                 /[A-Z_a-z]\w*(?:-\w+)*/                                 :variable ;
+COMMA              /,/                                                     :punctuation ;
+(** A sequence flow, `-->`. *)
+SEQUENCE_ARROW     /-->/                                                   :operator ;
+(** A sequence flow with a label, `-- yes -->`. *)
+SEQUENCE_ARROW     /--[\t ][^\n\r]*?[\t ]-->/                              :operator ;
+(** A message flow, `-.->`. *)
+MESSAGE_ARROW      /-\.->/                                                 :operator ;
+(** A message flow with a label, `-. order .->`. *)
+MESSAGE_ARROW      /-\.[\t ][^\n\r]*?[\t ]\.->/                            :operator ;
+(** An association: `...`, with an arrowhead `..>`, or with two `<..>`. *)
+ASSOCIATION_ARROW  /<\.\.>|\.\.>|\.\.\./                                   :operator ;
+(** A conversation link. *)
+LINK_LINE          /===/                                                   :operator ;
+(** A label. A `\n` in it breaks the line. *)
+STRING             /"(?:[^\n\r"\\]|\\[^\n\r])*"/                           :string ;
+(** The state of a data object, `[approved]`. *)
+STATE              /\[[^\n\r[\]]*\]/                                       :string ;
+NEWLINE            /\r\n|\n|\r/ ;
+-                  /[\t ]+/ ;
+(** A `%%{…}%%` directive: skipped. *)
+DIRECTIVE          /%%\{[\S\s]*?\}%%/                                      :meta ;
+(** `%%` to the end of the line: a comment. *)
+COMMENT            /%%[^\n\r]*/                                            :comment ;
+(** The end of the text. *)
+EOF                /$/ ;
+
+@grammar
+
+(** A diagram is the header, then one statement a line. *)
+bpmn = { NEWLINE } Header NEWLINE { [ statement ] NEWLINE } [ statement ] EOF
+     | { NEWLINE } Header EOF ;
+Header @Header = HEADER [ DIRECTION ] ;
+
+statement = Element | Flow | Title | AccTitle | AccDescr ;
+
+(** An element: what it is, its id, its label and its marks. The id, the label or both can be
+left out. *)
+Element @Element = symbol [ ID ] [ STRING ] [ STATE ] { MODIFIER | TRIGGER } [ OVER ID { COMMA ID } ] ;
+symbol = container | event | gateway | activity | typedTask | eventSubprocess | artifact | conversation | calledConversation ;
+(** `pool`, a participant; `lane`, a role in one; `group`, a border with no effect on the flow. *)
+container = CONTAINER ;
+(** Where an event is: `start`, `intermediate` (it waits), `throw`, `boundary` (on an activity) or `end`; then its trigger. *)
+event = POSITION [ TRIGGER ] ;
+(** `xor` (one path), `and` (every path), `or` (one or more), `complex`, or `event-gateway` (the first event wins). *)
+gateway = GATEWAY ;
+(** `task`, `subprocess`, `transaction`, or `call` for one defined elsewhere. *)
+activity = ACTIVITY ;
+(** Who or what does a task: `user`, `service`, `receive`, `send`, `manual`, `script` or `rule`. *)
+typedTask = TASK_TYPE ACTIVITY ;
+(** `event subprocess`: a sub-process that its own start event starts. *)
+eventSubprocess = EVENT_WORD ACTIVITY ;
+(** `data`, `data-input`, `data-output`, `data-collection`, `data-store`, or a `note`. *)
+artifact = ARTIFACT ;
+(** `conversation` or `sub-conversation`: an exchange between pools. *)
+conversation = CONVERSATION ;
+calledConversation = ACTIVITY CONVERSATION ;
+
+(** One flow or a chain of them: `a --> b --> c`. A mark, such as `default`, belongs to a flow on
+a line of its own. *)
+Flow @Flow = ID arrow ID { arrow ID } { MODIFIER | TRIGGER } ;
+arrow = SEQUENCE_ARROW | MESSAGE_ARROW | ASSOCIATION_ARROW | LINK_LINE ;
+
+(** `title Order handling`: the title over the drawing. *)
+Title @Title = TITLE ;
+(** `accTitle: …`: the accessible title. *)
+AccTitle @AccTitle = ACC_TITLE ;
+(** `accDescr: …` or `accDescr { … }`: the accessible description. *)
+AccDescr @AccDescr = ACC_DESCR ;

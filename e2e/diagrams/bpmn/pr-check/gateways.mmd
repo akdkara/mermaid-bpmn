@@ -1,0 +1,33 @@
+bpmn TB
+  start s "Claim received"
+  user task look "Assess claim"
+  xor g1 "Covered?"
+  or g2 "Which checks?"
+  task a "Check papers"
+  task b "Visit site"
+  task c "Ask expert"
+  or g3
+  event-gateway wait "Wait for the answer"
+  intermediate message yes "Answer"
+  intermediate timer no "30 days"
+  complex g4
+  and g5
+  task pay "Pay"
+  task file "File"
+  and g6
+  end e1 "Closed"
+  end terminate e2 "Rejected"
+  s --> look --> g1
+  g1 -- no --> e2 default
+  g1 -- yes --> g2
+  g2 -- always --> a --> g3
+  g2 -- large --> b --> g3
+  g2 -- complex --> c --> g3
+  g3 --> wait
+  wait --> yes --> g4
+  wait --> no --> g4
+  g4 --> g5
+  g5 --> pay --> g6
+  g5 --> file --> g6
+  g6 --> e1
+  look --> e2 conditional

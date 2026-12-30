@@ -16,6 +16,11 @@
       - any-glob-to-any-file:
           - 'packages/diagram-block/**'
 
+'diagram: bpmn':
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'packages/diagram-bpmn/**'
+
 'diagram: c4':
   - changed-files:
       - any-glob-to-any-file:

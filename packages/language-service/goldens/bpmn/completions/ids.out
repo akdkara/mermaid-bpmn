@@ -1,0 +1,7 @@
+@ 4:13  check --> |
+  check node (Check) 4:13-4:13 "" -> "check"
+  checked node (end) 4:13-4:13 "" -> "checked"
+  g node (group) 4:13-4:13 "" -> "g"
+@ 5:18  group g over ch|
+  check node (Check) 5:16-5:18 "ch" -> "check"
+  checked node (end) 5:16-5:18 "ch" -> "checked"

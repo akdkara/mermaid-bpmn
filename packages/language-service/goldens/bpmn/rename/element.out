@@ -1,0 +1,8 @@
+@ 3:8  task |a "A"
+  prepare: 3:8-3:9 "a"; rename to "check":
+  %% rename-to: check
+  bpmn-beta
+    task check "A"
+    end b
+    check --> b
+    group g over check
