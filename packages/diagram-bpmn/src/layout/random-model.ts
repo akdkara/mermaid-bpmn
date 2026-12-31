@@ -26,14 +26,22 @@ class Maker {
       if (kind < 0.5) this.task(indent, id, steps);
       else if (kind < 0.75)
         this.lines.push(`${indent}${this.pick(['xor', 'and', 'or'])} ${id} "Ok?"`);
-      else if (kind < 0.88 && depth < 2) {
-        this.lines.push(`${indent}subprocess ${id} "Part ${id}"`);
-        const inner: string[] = [];
-        this.steps(`${indent}  `, inner, 2 + this.upTo(2), depth + 1);
-        this.processes.push(inner);
-      } else this.lines.push(`${indent}throw ${id} "Mark"`);
+      else if (kind < 0.88 && depth < 2) this.subprocess(indent, id, depth);
+      else this.lines.push(`${indent}throw ${id} "Mark"`);
       steps.push(id);
     }
+  }
+
+  private subprocess(indent: string, id: string, depth: number): void {
+    this.lines.push(`${indent}subprocess ${id} "Part ${id}"`);
+    const inner: string[] = [];
+    const lanes = this.next() < 0.4 ? 1 + this.upTo(1) : 0;
+    if (lanes === 0) this.steps(`${indent}  `, inner, 2 + this.upTo(2), depth + 1);
+    for (let l = 0; l < lanes; l++) {
+      this.lines.push(`${indent}  lane ${id}l${l} "Role ${l}"`);
+      this.steps(`${indent}    `, inner, 1 + this.upTo(2), depth + 1);
+    }
+    this.processes.push(inner);
   }
 
   private task(indent: string, id: string, steps: readonly string[]): void {

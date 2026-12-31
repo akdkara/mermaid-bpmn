@@ -1,0 +1,27 @@
+---
+description: >-
+  An open sub-process divided into lanes, one of them with a sub-process of its own, beside tasks
+  whose icon stands over a name of several lines.
+---
+bpmn LR
+  start s "Order received"
+  subprocess credit "Check credit"
+    lane system "Order system"
+      start c1
+      rule task c2 "Compare with the credit limit"
+      xor c3 "Within the limit?"
+    lane clerk "Credit clerk"
+      subprocess review "Review the account"
+        start r1
+        user task r2 "Add up what is overdue"
+        end r3
+    lane manager "Credit manager"
+      user task c4 "Decide on the order"
+      end c5 "Checked"
+  end e "Order accepted"
+  s --> credit --> e
+  c1 --> c2 --> c3
+  c3 -- yes --> c5
+  c3 -- no --> review
+  r1 --> r2 --> r3
+  review --> c4 --> c5

@@ -28,9 +28,9 @@ const PLACES: Readonly<Record<string, (parent: Parent) => string | undefined>> =
       : 'A boundary event sits on an activity: indent it under a task, a sub-process or a call.',
   pool: (parent) => parent && 'A pool is not inside anything: remove its indentation.',
   lane: (parent) =>
-    !parent || parent.type === 'pool' || parent.type === 'lane'
+    !parent || parent.type === 'pool' || parent.type === 'lane' || isSubprocess(parent)
       ? undefined
-      : 'A lane goes at the top, in a pool or in another lane.',
+      : 'A lane goes at the top, in a pool, in a sub-process or in another lane.',
 };
 
 function misplaced(e: BpmnElement, parent: Parent): string | undefined {

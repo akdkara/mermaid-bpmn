@@ -19,7 +19,7 @@ export const M = {
   taskText: 130,
   taskPad: 12,
   /** What a task's type icon takes at its top and its markers at its bottom. */
-  iconRow: 16,
+  iconRow: 22,
   markerRow: 18,
   noteText: 160,
   notePad: 8,

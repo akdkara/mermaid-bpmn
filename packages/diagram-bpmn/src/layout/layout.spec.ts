@@ -102,6 +102,23 @@ describe('BPMN layout', () => {
     expect(tops).toEqual([...tops].sort((a, b) => a - b));
   });
 
+  it('divides an open sub-process into its lanes, one under the other', async () => {
+    const layout = await layoutOf(
+      'subprocess s "Check"\n  lane l1 "Clerk"\n    task a\n  lane l2 "Manager"\n    task b\na --> b'
+    );
+    const [s, l1, l2, b] = ['s', 'l1', 'l2', 'b'].map((id) => rectOf(layout, id));
+    expect(broken(layout)).toEqual([]);
+    expect(rectInside(l1!, s!, NEAR) && rectInside(b!, l2!, NEAR)).toBe(true);
+    expect(l2!.y).toBeCloseTo(l1!.y + l1!.height);
+  });
+
+  it('leaves room for the icon of a task over a name of several lines', async () => {
+    const layout = await layoutOf('user task t "Match the payment to the invoice"');
+    const { rect, label } = layout.shapes[0]!;
+    // The icon ends 20.5 px under the top (`drawActivity`).
+    expect(label!.y - label!.label.height / 2 - rect.y).toBeGreaterThanOrEqual(20.5);
+  });
+
   it('makes a pool and every lane in it thick enough for their titles', async () => {
     const long = 'A department with a rather long name that has to wrap';
     const layout = await layoutOf(

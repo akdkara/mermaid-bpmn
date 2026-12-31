@@ -47,7 +47,7 @@ Flows use the id. A BPMN keyword, such as `task`, cannot be an id.
 
 ### Pools and lanes
 
-A `pool` is a participant. A `lane` divides a pool, and can be divided by more lanes. A pool with nothing in it is drawn as a closed box. Add `multi-instance` for a participant there are several of. A process needs no pool, and lanes can stand without one.
+A `pool` is a participant. A `lane` divides a pool, and can be divided by more lanes. A pool with nothing in it is drawn as a closed box. Add `multi-instance` for a participant there are several of. A process needs no pool, and lanes can stand without one. Lanes can also divide a sub-process, indented under it.
 
 ### Events
 

@@ -3,7 +3,7 @@
  * on the side after the flow (below in LR), and what is attached to it on the other. An open
  * sub-process is as large as the process in it, so the outside never sees the inside.
  */
-import type { Size } from '@mermaid-js/core/layout';
+import type { Point, Size } from '@mermaid-js/core/layout';
 import type { MeasuredLabel } from '@mermaid-js/core/text';
 import type { Rect } from '@mermaid-js/shared/layout';
 import type { BpmnActivity } from '../model.ts';
@@ -36,12 +36,26 @@ interface Side {
 
 const NOTHING: Side = { width: 0, reach: 0, shapes: [] };
 
+const by = <T extends Point>(p: T, x: number, y: number): T => ({ ...p, x: p.x + x, y: p.y + y });
+
 /** A shape with its label, moved. */
 const moved = ({ element, rect, label }: Shape, x: number, y: number): Shape => ({
   element,
-  rect: { ...rect, x: rect.x + x, y: rect.y + y },
-  ...(label ? { label: { ...label, x: label.x + x, y: label.y + y } } : {}),
+  rect: by(rect, x, y),
+  ...(label && { label: by(label, x, y) }),
 });
+
+/** Adds to `sheet` what is on another, moved. */
+export function addMoved(sheet: Sheet, { frames, shapes }: Sheet, x: number, y: number): void {
+  for (const { element, rect, band, title } of frames)
+    sheet.frames.push({
+      element,
+      rect: by(rect, x, y),
+      ...(band && { band: by(band, x, y) }),
+      ...(title && { title: by(title, x, y) }),
+    });
+  sheet.shapes.push(...shapes.map((s) => moved(s, x, y)));
+}
 
 export class UnitSizer {
   constructor(

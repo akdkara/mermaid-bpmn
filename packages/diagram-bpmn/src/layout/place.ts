@@ -6,6 +6,7 @@
 import type { Rect } from '@mermaid-js/shared/layout';
 import type { BpmnContainer, BpmnElement, BpmnFlow } from '../model.ts';
 import { parentOf } from '../parser/structure.ts';
+import { BandStacker } from './bands.ts';
 import { apart, Columns, type Link } from './columns.ts';
 import { layers, type LayerEdge } from './layers.ts';
 import type { Measure } from './measure.ts';
@@ -14,7 +15,7 @@ import { RowPlacer } from './rows.ts';
 import { grownDown, titleIn } from './titles.ts';
 import type { LeafLane, Process, Tree, Unit } from './tree.ts';
 import type { Frame, Sheet } from './types.ts';
-import { UnitSizer, type PlacedInside, type SizedUnit } from './units.ts';
+import { addMoved, UnitSizer, type PlacedInside, type SizedUnit } from './units.ts';
 
 /** One leaf lane, laid out: how thick its contents are, and they themselves from their top left. */
 export interface Band {
@@ -48,10 +49,16 @@ export class Placer {
     this.sizer = new UnitSizer(m, (unit) => this.inside(unit));
   }
 
-  /** The process in an open sub-process. It has no lanes, so it is one band. */
+  /** The process in an open sub-process: one band, or its lanes with their title bands. */
   private inside(unit: Unit): PlacedInside {
-    const { processes, width } = this.place([unit.inside!]);
-    return { ...processes[0]![0]!, width };
+    const process = unit.inside!;
+    const { processes, width } = this.place([process]);
+    const bands = processes[0]!;
+    if (process.lanes.every((l) => !l.lane)) return { ...bands[0]!, width };
+    const own: Sheet = { frames: [], shapes: [] };
+    const stacker = new BandStacker([process], width, this.m, own);
+    const height = stacker.stack(process, bands, 0);
+    return { width: stacker.end, height, emit: (sheet, x, y) => addMoved(sheet, own, x, y) };
   }
 
   place(processes: readonly Process[]): PlacedProcesses {

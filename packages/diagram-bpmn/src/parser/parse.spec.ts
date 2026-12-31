@@ -112,6 +112,27 @@ describe('BPMN parser', () => {
   });
 });
 
+/** BPMN 2.0.2 §10.5: the result or the trigger at a message flow is a message, or includes one. */
+describe('the events a message flow joins', () => {
+  const codes = (event: string, flow: string): string[] =>
+    parseBpmn(`bpmn\npool p\n  ${event} e\npool q\n${flow}`).diagnostics.map((d) => d.code);
+
+  it.each(['end message', 'end multiple', 'throw message', 'throw multiple'])(
+    '`%s` sends one',
+    (event) => expect(codes(event, 'e -.-> q')).not.toContain('BPMN_CONNECTION')
+  );
+  it.each(['end', 'end signal', 'end terminate', 'throw signal'])('`%s` does not', (event) =>
+    expect(codes(event, 'e -.-> q')).toContain('BPMN_CONNECTION')
+  );
+  it.each(['start message', 'start multiple', 'start parallel-multiple', 'intermediate message'])(
+    '`%s` receives one',
+    (event) => expect(codes(event, 'q -.-> e')).not.toContain('BPMN_CONNECTION')
+  );
+  it.each(['start', 'start timer', 'end message'])('`%s` does not', (event) =>
+    expect(codes(event, 'q -.-> e')).toContain('BPMN_CONNECTION')
+  );
+});
+
 /** One rule of the notation each: text that breaks it, and text that keeps it. */
 const RULES: readonly [rule: string, bad: string, code: string, good: string][] = [
   ['a trigger fits its position', 'start terminate s', 'BPMN_TRIGGER', 'start signal s'],
@@ -125,10 +146,10 @@ const RULES: readonly [rule: string, bad: string, code: string, good: string][] 
   ['a task holds no steps', 'task t\n  task u', 'BPMN_CONTAINMENT', 'subprocess t\n  task u'],
   ['a pool is at the top', 'lane l\n  pool p', 'BPMN_CONTAINMENT', 'pool p\n  lane l'],
   [
-    'a lane is in a pool or a lane',
-    'subprocess s\n  lane l',
+    'a lane divides a pool, a sub-process or a lane',
+    'group g\n  lane l',
     'BPMN_CONTAINMENT',
-    'lane l\n  lane m',
+    'subprocess s\n  lane l\n    lane m',
   ],
   [
     'an error always interrupts',
@@ -199,6 +220,12 @@ const RULES: readonly [rule: string, bad: string, code: string, good: string][] 
     'task a\nsubprocess s\n  task b\na --> b',
     'BPMN_CONNECTION',
     'task a\nsubprocess s\n  task b\na --> s',
+  ],
+  [
+    'a sequence flow does not cross the border of a sub-process with lanes',
+    'subprocess s\n  lane l\n    task a\ntask b\na --> b',
+    'BPMN_CONNECTION',
+    'subprocess s\n  lane l\n    task a\n  lane m\n    task b\na --> b',
   ],
   [
     'a sequence flow may cross lanes',

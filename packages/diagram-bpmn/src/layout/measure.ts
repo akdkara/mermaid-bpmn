@@ -100,7 +100,8 @@ export class Measure {
   private activity(e: BpmnActivity): SymbolSize {
     const inside = this.label(e, M.taskText);
     const markers = e.modifiers.length > 0 || isSubprocess(e) ? M.markerRow : 0;
-    const row = Math.max(M.taskPad, (e.task ? M.iconRow : 0) + markers);
+    // The text is in the middle, so what is over it and what is under it get the same room.
+    const row = Math.max(M.taskPad, e.task ? M.iconRow : 0, markers);
     const size = {
       width: Math.max(M.taskWidth, inside.width + 2 * M.taskPad),
       height: Math.max(M.taskHeight, inside.height + 2 * row),
