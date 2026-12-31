@@ -145,6 +145,17 @@ describe('BPMN layout', () => {
     expect(new Set(starts).size).toBe(3);
   });
 
+  it('does not cross two paths of a gateway that need not cross', async () => {
+    const { lines } = await layoutOf(
+      'lane one\n  xor g\nlane two\n  task near\nlane three\n  end far\ng -- no --> near\ng -- yes --> far\nnear --> far'
+    );
+    const path = (id: string) => lines.find((l) => l.flow.label === id)!.points;
+    const [no, yes] = [path('no'), path('yes')];
+    // The one to the nearer lane leaves downwards, the other ahead.
+    expect(no[1]!.x).toBe(no[0]!.x);
+    expect(yes[1]!.y).toBe(yes[0]!.y);
+  });
+
   it('puts the label of a path past the part it shares with another', async () => {
     const body = 'start s\ntask a\ntask b\ns -- one --> a\ns -- two --> b';
     const { lines } = await layoutOf(body);

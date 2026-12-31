@@ -11,6 +11,11 @@ type SideCosts = readonly [ahead: number, back: number, after: number, before: n
 const NEVER = Infinity;
 /** For each path that leaves by a side already where each should have its own, up to two. */
 const SAME_SIDE = 220;
+/**
+ * For a path that leaves a gateway ahead to a step that is not level with it: it keeps the side
+ * from one that goes on, and would cross that one on its way down or up.
+ */
+const NOT_LEVEL = 50;
 /** For a place on an activity that a message or an association has already. */
 const SAME_PLACE = 40;
 
@@ -72,11 +77,16 @@ export class Ports {
     const ahead = centreX(other) - centreX(r);
     const costs = sideCosts(flow, e, way, way === 'out' ? ahead <= 0 : ahead >= 0);
     const across = flow.kind !== 'sequence';
+    const y0 = centreY(r);
+    const level = y0 > other.y && y0 < other.y + other.height;
+    const aside = way === 'out' && e.kind === 'gateway' && !level ? NOT_LEVEL : 0;
     const out: Port[] = [];
     for (const [side, x, y, extra] of places(r, across && e.kind === 'activity')) {
       if (costs[side] === NEVER || this.covered(e.id, x, y)) continue;
       const heading = (way === 'out' ? side : side ^ 1) as Heading;
-      out.push({ x, y, heading, cost: costs[side] + extra + this.crowd(e, side, x, way, across) });
+      const turns = side === AHEAD ? aside : 0;
+      const cost = costs[side] + extra + turns + this.crowd(e, side, x, way, across);
+      out.push({ x, y, heading, cost });
     }
     return out;
   }
