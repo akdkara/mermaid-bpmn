@@ -12,6 +12,10 @@ This branch holds only the images, so that they stay out of the code.
 
 ![A bank's loan process with lanes inside a lane, data objects, a data store and a group](bpmn-nested-lanes-and-data.png)
 
+## Lanes in a sub-process
+
+![A credit check divided into three lanes, one of them with a sub-process of its own](bpmn-lanes-in-subprocess.png)
+
 ## A transaction with compensation
 
 ![A trip booked in a transaction, with compensation, cancel and error events](bpmn-transaction.png)
